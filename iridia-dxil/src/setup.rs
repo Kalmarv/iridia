@@ -113,15 +113,29 @@ pub(crate) struct Setup {
     /// The kept resources' ranges, parallel to `interface.resources`.
     pub ranges: Vec<Range>,
     pub notes: BTreeSet<String>,
-    /// A thread group laid out in more than one dimension has no lane-number built-in in WebGPU: the lane is made at
-    /// the start of the program (see `Lift::lane_at_start`).
-    pub lane_by_rank: bool,
+    /// What has no lane-number built-in in WebGPU, where the program reads its lane: a thread group laid out in more
+    /// than one dimension, or a program of a stage other than compute and pixel. The lane is made at the start of the
+    /// program (see `Lift::lane_at_start`).
+    pub lane_by_rank: Option<&'static str>,
     /// The resources of descriptor-heap handles (`ResourceDescriptorHeap[i]`): the interface resource of each
     /// `CreateHandleFromHeap` call's result.
     pub heap: BTreeMap<ValueId, usize>,
 }
 
 impl Setup {
+    /// The note of a lane made at the start of the program, if it is.
+    pub fn lane_note(&self) -> Option<String> {
+        self.lane_by_rank.map(|what| {
+            format!(
+                "the lane number of {what} is the invocation's rank among its subgroup's invocations when the \
+                 program starts: every invocation that exists is active then, so the exclusive count of active \
+                 invocations is the index in the subgroup, which is as valid a numbering as the hardware's own that \
+                 D3D leaves open; a subgroup the thread group fills only in part is assumed to have its invocations \
+                 at the lowest lanes"
+            )
+        })
+    }
+
     /// The setup of a program whose instructions are those of `functions` (the entry function, and a hull program's
     /// patch-constant function).
     pub(crate) fn new(chunks: &[Chunk<'_>], m: &Module, functions: &[&Function]) -> Result<Self> {
@@ -361,7 +375,18 @@ impl Setup {
         ) && records::num_threads(m)
             .map_err(read)?
             .is_some_and(|[_, y, z]| y != 1 || z != 1);
-        let lane_by_rank = multi_dimensional && system_inputs.remove(&SystemValue::LaneIndex);
+        // and to compute and pixel programs only
+        let lane_by_rank = if multi_dimensional {
+            Some("a thread group laid out in more than one dimension (WebGPU gives such a group no lane-number built-in)")
+        } else if !matches!(interface.stage, Stage::Compute | Stage::Pixel) {
+            Some(
+                "a program of a stage other than compute and pixel (WebGPU gives a lane-number built-in to those two \
+                 only)",
+            )
+        } else {
+            None
+        }
+        .filter(|_| system_inputs.remove(&SystemValue::LaneIndex));
         for system in system_inputs {
             if interface.inputs.iter().any(|v| v.system == Some(system)) {
                 continue;

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- `iridia-dxil` (IR lift `LIFTER_VERSION` 9, older lift `LIFTER_VERSION` 11): a vertex, hull, domain, geometry, mesh or
+  amplification program that reads its lane in the wave (`WaveGetLaneIndex`) lifted with the lane as an input that WebGPU
+  has no built-in for in those stages (it gives `subgroup_invocation_id` to compute and pixel programs only), so writing it
+  failed ("LaneIndex as a Vertex input has no built-in binding"). The lane is now made as compute's is in a thread group laid
+  out in more than one dimension: the invocation's rank among its subgroup's active invocations where the program starts.
 - `iridia-exec` (breaking): the executor names the compute invocation of every write and atomic it hands a backend.
   `ComputeInvocation` (a thread group and the linear index in it, scoped to one dispatch) is new; `Backend::store_buffer`
   and `Backend::atomic_add` take it as their first argument, and `Store`, `AtomicAdd`, `Atomic`, `ImageStore`, `ImageAtomic`

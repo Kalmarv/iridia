@@ -1443,6 +1443,40 @@ mod lane_2d {
     }
 }
 
+mod lane_vs {
+    use super::*;
+
+    /// `lane_vs.hlsl`: a vertex program that writes its lane, the lanes active with it and its vertex index. WebGPU has
+    /// no lane number in a vertex program, so the lifted program makes it as the rank among the active invocations when
+    /// it starts, and writes as WGSL.
+    #[test]
+    fn a_wave_lane_in_a_vertex_program() {
+        let (program, _) = lifted("lane_vs.dxil");
+        assert!(
+            program
+                .notes
+                .iter()
+                .any(|n| n.contains("other than compute and pixel")),
+            "{:?}",
+            program.notes
+        );
+        let wgsl = iridia_naga::wgsl(&program, &iridia_naga::Profile::NAGA).unwrap_or_else(|e| panic!("{e}"));
+        assert!(wgsl.contains("subgroupExclusiveAdd"), "{wgsl}");
+        // The naga-path lift makes it the same way.
+        let bytes =
+            std::fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/lane_vs.dxil")).unwrap();
+        let lifted = iridia_dxil::lift(&bytes).unwrap_or_else(|e| panic!("{e}"));
+        assert!(
+            lifted
+                .notes
+                .iter()
+                .any(|n| n.contains("other than compute and pixel")),
+            "{:?}",
+            lifted.notes
+        );
+    }
+}
+
 mod ray_queries {
     use super::*;
     use iridia_exec::{Geometry, Instance, InstanceFlags, Scene};

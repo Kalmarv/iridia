@@ -433,17 +433,10 @@ impl Lift<'_> {
     /// invocations. The one assumption: a subgroup the thread group fills only in part has its existing invocations at
     /// the lowest lanes, as every device that fills subgroups in order does.
     pub(super) fn lane_at_start(&mut self) {
-        if !self.setup.lane_by_rank {
+        let Some(note) = self.setup.lane_note() else {
             return;
-        }
-        self.notes.insert(
-            "the lane number of a thread group laid out in more than one dimension (WebGPU gives such a group no \
-             lane-number built-in) is the invocation's rank among its subgroup's invocations when the program starts: \
-             every invocation that exists is active then, so the exclusive count of active invocations is the index in \
-             the subgroup, which is as valid a numbering as the hardware's own that D3D leaves open; a subgroup the \
-             thread group fills only in part is assumed to have its invocations at the lowest lanes"
-                .into(),
-        );
+        };
+        self.notes.insert(note);
         let one = self.b.lit_u(1);
         let rank = self.collective(
             naga::SubgroupOperation::Add,
