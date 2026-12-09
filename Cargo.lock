@@ -258,7 +258,7 @@ dependencies = [
 
 [[package]]
 name = "iridia"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "iridia-d3d9",
  "iridia-d3d9-ir",
@@ -280,7 +280,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-analysis"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "half",
  "iridia",
@@ -300,7 +300,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-coverage"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "d3d9-reader",
  "dxbc-reader",
@@ -325,7 +325,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-d3d9"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "d3d9-reader",
  "iridia",
@@ -336,7 +336,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-d3d9-ir"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "d3d9-reader",
  "iridia-exec",
@@ -353,7 +353,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-dxbc"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "dxbc-reader",
  "dxcontainer",
@@ -374,7 +374,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-dxil"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "dxcontainer",
  "dxil-reader",
@@ -393,7 +393,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-exec"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "half",
  "iridia",
@@ -412,7 +412,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-exec-ir"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "iridia-analysis",
  "iridia-ir",
@@ -421,7 +421,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-interface"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "iridia-ir",
  "serde",
@@ -430,7 +430,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-ir"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "libm",
  "proptest",
@@ -441,7 +441,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-mojo"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "d3d9-reader",
  "iridia",
@@ -462,7 +462,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-naga"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "iridia-exec",
  "iridia-exec-ir",
@@ -477,7 +477,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-passes"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "iridia-exec",
  "iridia-exec-ir",
@@ -488,7 +488,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-warp-client"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "iridia-ir",
  "iridia-naga",
@@ -498,7 +498,7 @@ dependencies = [
 
 [[package]]
 name = "iridia-wgsl"
-version = "0.6.0"
+version = "0.6.1"
 dependencies = [
  "iridia-exec-ir",
  "iridia-ir",

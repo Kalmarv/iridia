@@ -17,13 +17,13 @@ iridia-ir.workspace = true
 iridia-passes.workspace = true
 
 [dev-dependencies]
-iridia.workspace = true
+iridia = { path = "../iridia" }
 iridia-d3d9.workspace = true
-iridia-d3d9-ir.workspace = true
+iridia-d3d9-ir = { path = "../iridia-d3d9-ir" }
 iridia-dxbc.workspace = true
 iridia-dxil.workspace = true
 iridia-exec.workspace = true
-iridia-exec-ir.workspace = true
+iridia-exec-ir = { path = "../iridia-exec-ir" }
 primase-testdata.workspace = true
 proptest.workspace = true
 serde.workspace = true

@@ -3,7 +3,7 @@ resolver = "3"
 members = ["iridia", "iridia-analysis", "iridia-d3d9", "iridia-d3d9-ir", "iridia-dxbc", "iridia-dxil", "iridia-exec", "iridia-exec-ir", "iridia-interface", "iridia-ir", "iridia-mojo", "iridia-naga", "iridia-passes", "iridia-wgsl", "tools/coverage", "tools/warp-client"]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.6.1"
 edition = "2024"
 rust-version = "1.99"
 license = "GPL-3.0-or-later"
@@ -16,20 +16,20 @@ dxbc-reader = "0.12.0"
 dxcontainer = "0.12.0"
 dxil-reader = "0.12.0"
 half = { version = "=2.7.1", default-features = false }
-iridia = { version = "0.6.0", path = "iridia" }
-iridia-analysis = { version = "0.6.0", path = "iridia-analysis" }
+iridia = { version = "0.6.1", path = "iridia" }
+iridia-analysis = { version = "0.6.1", path = "iridia-analysis" }
 iridia-d3d9 = { path = "iridia-d3d9" }
-iridia-d3d9-ir = { version = "0.6.0", path = "iridia-d3d9-ir" }
-iridia-exec-ir = { version = "0.6.0", path = "iridia-exec-ir" }
-iridia-naga = { version = "0.6.0", path = "iridia-naga", default-features = false }
+iridia-d3d9-ir = { version = "0.6.1", path = "iridia-d3d9-ir" }
+iridia-exec-ir = { version = "0.6.1", path = "iridia-exec-ir" }
+iridia-naga = { version = "0.6.1", path = "iridia-naga", default-features = false }
 iridia-dxbc = { path = "iridia-dxbc" }
 iridia-dxil = { path = "iridia-dxil" }
 iridia-exec = { path = "iridia-exec" }
-iridia-interface = { version = "0.6.0", path = "iridia-interface" }
-iridia-ir = { version = "0.6.0", path = "iridia-ir" }
-iridia-passes = { version = "0.6.0", path = "iridia-passes" }
+iridia-interface = { version = "0.6.1", path = "iridia-interface" }
+iridia-ir = { version = "0.6.1", path = "iridia-ir" }
+iridia-passes = { version = "0.6.1", path = "iridia-passes" }
 iridia-warp-client = { path = "tools/warp-client" }
-iridia-wgsl = { version = "0.6.0", path = "iridia-wgsl" }
+iridia-wgsl = { version = "0.6.1", path = "iridia-wgsl" }
 naga = { version = "30.0.1", package = "primase-naga", default-features = false, features = ["wgsl-out"] }
 primase-foundations = "0.3.1"
 primase-testdata = "0.2.6"

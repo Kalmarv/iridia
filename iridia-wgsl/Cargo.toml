@@ -17,8 +17,8 @@ iridia-ir.workspace = true
 [dev-dependencies]
 # upstream naga reads the written WGSL back and validates it (the library itself has no naga)
 naga = { version = "=30.0.1", default-features = false, features = ["wgsl-in"] }
-iridia-exec-ir.workspace = true
-iridia-passes.workspace = true
+iridia-exec-ir = { path = "../iridia-exec-ir" }
+iridia-passes = { path = "../iridia-passes" }
 
 [lints]
 workspace = true
